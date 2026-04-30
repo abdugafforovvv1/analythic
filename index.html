@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="./css/style.css">
+<title>Analitika Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+</head>
+<body>
+
+<div id="tooltip" class="tooltip"></div>
+
+<div class="app">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 16 16"><path d="M2 12 L8 2 L14 12 Z"/></svg>
+      </div>
+      <div class="logo-text">Ana<span>lyze</span></div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Asosiy</div>
+      <div class="nav-item active">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+        </svg>
+        Dashboard
+        <span class="nav-badge">JONLI</span>
+      </div>
+      <div class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+        Trafik
+      </div>
+      <div class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+        Sessiyalar
+      </div>
+      <div class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/>
+          <line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+        Hisobotlar
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Boshqaruv</div>
+      <div class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        Foydalanuvchilar
+      </div>
+      <div class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+        Konversiya
+      </div>
+      <div class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/>
+        </svg>
+        Sozlamalar
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="avatar">AK</div>
+        <div>
+          <div class="user-name">Aziz Karimov</div>
+          <div class="user-role">Admin</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="page-title">Dashboard</div>
+        <div class="live-pill">
+          <div class="live-dot"></div>
+          Jonli rejim
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="clock" id="clock">--:--:--</div>
+        <button class="btn btn-ghost">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Eksport
+        </button>
+        <button class="btn btn-primary">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Hisobot
+        </button>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- KPI ROW -->
+      <div class="kpi-row">
+        <div class="kpi-card c-blue">
+          <div class="kpi-header">
+            <div>
+              <div class="kpi-label">Foydalanuvchilar</div>
+              <div class="kpi-value" id="kpi-users" style="color:var(--blue)">12,847</div>
+            </div>
+            <div class="kpi-icon blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+              </svg>
+            </div>
+          </div>
+          <div class="kpi-delta up" id="kpi-users-d">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="18 15 12 9 6 15"/></svg>
+            +4.2% bugun
+          </div>
+          <svg class="kpi-sparkline" id="spark1" width="80" height="40"></svg>
+        </div>
+
+        <div class="kpi-card c-green">
+          <div class="kpi-header">
+            <div>
+              <div class="kpi-label">Daromad</div>
+              <div class="kpi-value" id="kpi-rev" style="color:var(--green)">$94,310</div>
+            </div>
+            <div class="kpi-icon green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2">
+                <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+              </svg>
+            </div>
+          </div>
+          <div class="kpi-delta up" id="kpi-rev-d">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="18 15 12 9 6 15"/></svg>
+            +11.8% oy
+          </div>
+          <svg class="kpi-sparkline" id="spark2" width="80" height="40"></svg>
+        </div>
+
+        <div class="kpi-card c-coral">
+          <div class="kpi-header">
+            <div>
+              <div class="kpi-label">Konversiya</div>
+              <div class="kpi-value" id="kpi-conv" style="color:var(--coral)">3.74%</div>
+            </div>
+            <div class="kpi-icon coral">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+            </div>
+          </div>
+          <div class="kpi-delta down" id="kpi-conv-d">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"/></svg>
+            -0.3% bugun
+          </div>
+          <svg class="kpi-sparkline" id="spark3" width="80" height="40"></svg>
+        </div>
+
+        <div class="kpi-card c-amber">
+          <div class="kpi-header">
+            <div>
+              <div class="kpi-label">Faol Sessiya</div>
+              <div class="kpi-value" id="kpi-sess" style="color:var(--amber)">1,203</div>
+            </div>
+            <div class="kpi-icon amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2">
+                <path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><line x1="8" y1="2" x2="8" y2="18"/>
+                <line x1="16" y1="6" x2="16" y2="22"/>
+              </svg>
+            </div>
+          </div>
+          <div class="kpi-delta up" id="kpi-sess-d">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="18 15 12 9 6 15"/></svg>
+            +8.1% soat
+          </div>
+          <svg class="kpi-sparkline" id="spark4" width="80" height="40"></svg>
+        </div>
+      </div>
+
+      <!-- MAIN CHARTS -->
+      <div class="chart-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Real vaqtli trafik — 24 soat</div>
+            <div class="legend">
+              <div class="leg-item"><div class="leg-dot" style="background:var(--blue)"></div>Foydalanuvchilar</div>
+              <div class="leg-item"><div class="leg-dot" style="background:var(--green)"></div>Konversiya</div>
+            </div>
+          </div>
+          <svg id="lineChart" width="100%" height="200"></svg>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Trafik manbasi</div>
+            <div class="panel-action">Batafsil →</div>
+          </div>
+          <svg id="donutChart" width="100%" height="200"></svg>
+          <div id="donutLegend"></div>
+        </div>
+      </div>
+
+      <!-- SECOND ROW -->
+      <div class="chart-row2">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Soatlik faollik</div>
+          </div>
+          <svg id="barChart" width="100%" height="160"></svg>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Qurilmalar</div>
+          </div>
+          <div id="devicesPanel" style="padding-top:8px;"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Geografiya</div>
+          </div>
+          <div class="world-map">
+            <div class="map-grid"></div>
+            <div id="mapDots"></div>
+          </div>
+          <div id="geoList" style="margin-top:12px;"></div>
+        </div>
+      </div>
+
+      <!-- TABLE -->
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Top sahifalar</div>
+          <div class="panel-action">Hammasi →</div>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Sahifa</th>
+              <th>Ko'rishlar</th>
+              <th>Vaqt (ort.)</th>
+              <th>Chiqish %</th>
+              <th>Holat</th>
+              <th>Ko'rsatkich</th>
+            </tr>
+          </thead>
+          <tbody id="pagesTable"></tbody>
+        </table>
+      </div>
+
+    </div><!-- /content -->
+
+    <div class="content-footer">
+      <span>Analyze Dashboard v2.4 — D3.js powered</span>
+      <span id="footerTime">Yangilandi: —</span>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<script src="./script/script.js"></script>
+</body>
+</html>
